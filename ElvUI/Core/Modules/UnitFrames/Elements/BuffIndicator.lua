@@ -128,9 +128,9 @@ function UF:UpdateAuraWatch(frame, petOverride, db)
 				icon.textThreshold = buffs[i].textThreshold or -1
 				icon.displayText = buffs[i].displayText
 				icon.decimalThreshold = buffs[i].decimalThreshold
-				icon.size = (
-					buffs[i].sizeOverride ~= nil and buffs[i].sizeOverride > 0 and buffs[i].sizeOverride or db.size
-				)
+				-- FIX: Apply each aura's configured sizeOffset to the base Buff Indicator size.
+				-- Clamp the result to 1 so negative offsets cannot produce an invalid icon size.
+				icon.size = math.max(1, db.size + (buffs[i].sizeOffset or 0))
 
 				icon:Width(icon.size)
 				icon:Height(icon.size)
