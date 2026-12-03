@@ -209,7 +209,8 @@ local function GetOptionsTable_AuraBars(updateFunc, groupName)
 				type = "execute",
 				name = L["Coloring (Specific)"],
 				func = function()
-					E:SetToFilterConfig("AuraBar Colors")
+					-- FIX: Call SetToFilterConfig on C; Filters.lua defines this method on the Config table.
+					C:SetToFilterConfig("AuraBar Colors")
 				end,
 			},
 			anchorPoint = {
@@ -2113,7 +2114,8 @@ local function GetOptionsTable_RaidDebuff(updateFunc, groupName)
 				type = "execute",
 				name = L["Configure Auras"],
 				func = function()
-					E:SetToFilterConfig("RaidDebuffs")
+					-- FIX: Call SetToFilterConfig on C; Filters.lua defines this method on the Config table.
+					C:SetToFilterConfig("RaidDebuffs")
 				end,
 			},
 			duration = {
@@ -7034,9 +7036,11 @@ E.Options.args.unitframe.args.party = {
 					name = L["Configure Auras"],
 					func = function()
 						if E.db.unitframe.units.party.buffIndicator.profileSpecific then
-							E:SetToFilterConfig("Buff Indicator (Profile)")
+							-- FIX: Select the profile-specific filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Profile)")
 						else
-							E:SetToFilterConfig("Buff Indicator")
+							-- FIX: Select the class buff-watch filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Class)")
 						end
 					end,
 				},
@@ -7753,9 +7757,11 @@ E.Options.args.unitframe.args.raid = {
 					name = L["Configure Auras"],
 					func = function()
 						if E.db.unitframe.units.raid.buffIndicator.profileSpecific then
-							E:SetToFilterConfig("Buff Indicator (Profile)")
+							-- FIX: Select the profile-specific filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Profile)")
 						else
-							E:SetToFilterConfig("Buff Indicator")
+							-- FIX: Select the class buff-watch filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Class)")
 						end
 					end,
 				},
@@ -8248,9 +8254,11 @@ E.Options.args.unitframe.args.raid40 = {
 					name = L["Configure Auras"],
 					func = function()
 						if E.db.unitframe.units.raid40.buffIndicator.profileSpecific then
-							E:SetToFilterConfig("Buff Indicator (Profile)")
+							-- FIX: Select the profile-specific filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Profile)")
 						else
-							E:SetToFilterConfig("Buff Indicator")
+							-- FIX: Select the class buff-watch filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Class)")
 						end
 					end,
 				},
@@ -8629,7 +8637,8 @@ E.Options.args.unitframe.args.raidpet = {
 					type = "execute",
 					name = L["Configure Auras"],
 					func = function()
-						E:SetToFilterConfig("Buff Indicator")
+						-- FIX: Select the class buff-watch filter key recognized by Filters.lua.
+						C:SetToFilterConfig("Aura Indicator (Class)")
 					end,
 				},
 			},
@@ -8847,9 +8856,11 @@ E.Options.args.unitframe.args.tank = {
 					name = L["Configure Auras"],
 					func = function()
 						if E.db.unitframe.units.tank.buffIndicator.profileSpecific then
-							E:SetToFilterConfig("Buff Indicator (Profile)")
+							-- FIX: Select the profile-specific filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Profile)")
 						else
-							E:SetToFilterConfig("Buff Indicator")
+							-- FIX: Select the class buff-watch filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Class)")
 						end
 					end,
 				},
@@ -9079,9 +9090,11 @@ E.Options.args.unitframe.args.assist = {
 					name = L["Configure Auras"],
 					func = function()
 						if E.db.unitframe.units.assist.buffIndicator.profileSpecific then
-							E:SetToFilterConfig("Buff Indicator (Profile)")
+							-- FIX: Select the profile-specific filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Profile)")
 						else
-							E:SetToFilterConfig("Buff Indicator")
+							-- FIX: Select the class buff-watch filter key recognized by Filters.lua.
+							C:SetToFilterConfig("Aura Indicator (Class)")
 						end
 					end,
 				},
